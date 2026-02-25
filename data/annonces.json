@@ -1,0 +1,53 @@
+[
+    {
+        "id": "ann-001",
+        "titre": "Concert Crazy Pony",
+        "description": "Concert de rock festif organisé dans le quartier. Entrée libre, ambiance conviviale garantie ! Venez nombreux avec famille et amis.",
+        "categorie": "evenement",
+        "nom": "Bureau AFUL",
+        "adresse": "Place des Loriots",
+        "prix": "Entrée libre",
+        "contact": "via le site",
+        "date": "2025-10-11",
+        "publie": true
+    },
+    {
+        "id": "ann-002",
+        "titre": "Vide-maison — dimanche 5 octobre",
+        "description": "Meubles, vaisselle, vêtements, livres, outils de jardin. Tout doit partir ! Prix très raisonnables.",
+        "categorie": "vente",
+        "nom": "Résident anonyme",
+        "adresse": "Rue Barbizon",
+        "prix": "",
+        "contact": "via le site",
+        "date": "2025-10-05",
+        "publie": true
+    },
+    {
+        "id": "ann-003",
+        "titre": "Garde de chats & arrosage plantes",
+        "description": "Résidente disponible pour garder vos chats et arroser vos plantes pendant vos vacances. Expérience, références disponibles.",
+        "categorie": "service",
+        "nom": "Résidente",
+        "adresse": "Rue Amboise",
+        "prix": "À discuter",
+        "contact": "via le site",
+        "date": "2025-09-15",
+        "publie": true
+    },
+    {
+        "id": "ann-699c845f61a53",
+        "titre": "Test",
+        "description": "ceci est un test",
+        "categorie": "autre",
+        "nom": "Gabriel",
+        "adresse": "Rue Raymond de MAreuil",
+        "prix": "",
+        "contact": "",
+        "images": [
+            "..\/uploads\/annonces\/ann-699c845f6168e.png"
+        ],
+        "date": "2026-02-23",
+        "publie": true
+    }
+]

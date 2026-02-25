@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Déposer une annonce — Bouvreuils.fr</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../index.html" class="logo">
+    <div class="logo-icon"><img src="../images/logo_aful_1.jpg" alt="Logo Bouvreuils"></div>
+    <div class="logo-text">Bouvreuils.fr<span>Association Foncière Urbaine Libre</span></div>
+  </a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="../index.html">Accueil</a>
+    <a href="bureau.html">Bureau</a>
+    <a href="ag.html">A.G.</a>
+    <a href="plans.html">Plans</a>
+    <a href="travaux.html">Travaux</a>
+    <a href="nature.html">Nature</a>
+    <a href="mieux-vivre.html">Mieux vivre</a>
+    <a href="historique.html">Historique</a>
+    <a href="annonces.html">Annonces</a>
+    <a href="deposer-annonce.html" class="nav-cta active">+ Annonce</a>
+  </nav>
+</header>
+
+<div style="background:var(--mist); padding:52px 5vw;">
+  <div style="max-width:640px; margin:0 auto;">
+    <div class="breadcrumb" style="margin-bottom:24px;"><a href="../index.html">Accueil</a><span><a href="annonces.html" style="color:var(--moss);">Annonces</a></span><span>Déposer une annonce</span></div>
+    <h1 style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--forest); margin-bottom:8px;">Déposer une annonce</h1>
+    <p style="font-size:0.9rem; color:#666; font-weight:300; margin-bottom:32px;">Réservé aux résidents du quartier. Votre annonce sera publiée après validation par le bureau de l'AFUL.</p>
+
+    <div class="form-card">
+      <form id="annonceForm" action="#" method="post">
+
+        <div class="form-group">
+          <label for="nom">Votre nom *</label>
+          <input id="nom" name="nom" type="text" placeholder="Jean Dupont" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" placeholder="jean.dupont@email.fr" required>
+        </div>
+
+        <div class="form-group">
+          <label for="adresse">Votre rue dans le quartier *</label>
+          <input id="adresse" name="adresse" type="text" placeholder="Ex : Rue Mansart, Impasse de Barbizon…" required>
+        </div>
+
+        <div class="form-group">
+          <label for="categorie">Catégorie *</label>
+          <select id="categorie" name="categorie" required>
+            <option value="">— Choisissez une catégorie —</option>
+            <option value="vente">Vente</option>
+            <option value="achat">Recherche / Achat</option>
+            <option value="service">Service proposé</option>
+            <option value="service-recherche">Service recherché</option>
+            <option value="don">Don</option>
+            <option value="evenement">Événement</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="titre">Titre de l'annonce *</label>
+          <input id="titre" name="titre" type="text" placeholder="Ex : Vélo électrique à vendre — très bon état" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea id="description" name="description" placeholder="Décrivez votre annonce en détail : état, prix, disponibilité, modalités de contact…" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="prix">Prix (si applicable)</label>
+          <input id="prix" name="prix" type="text" placeholder="Ex : 50 € ou Gratuit">
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Moyen de contact préféré</label>
+          <input id="contact" name="contact" type="text" placeholder="Téléphone, email, ou 'via le site'">
+        </div>
+
+        <!-- Zone upload images -->
+        <div class="form-group">
+          <label>Photos (optionnel — 4 max, 4 Mo chacune)</label>
+          <div id="dropzone" style="border:2px dashed var(--mist); border-radius:8px; padding:28px; text-align:center; cursor:pointer; transition:border-color 0.2s, background 0.2s;" onclick="document.getElementById('images').click()" ondragover="dzOver(event)" ondragleave="dzOut(event)" ondrop="dzDrop(event)">
+            <div style="font-size:2rem; margin-bottom:8px;">📷</div>
+            <p style="font-size:0.84rem; color:#888; font-weight:300; margin:0;">Cliquez ou glissez vos photos ici<br><span style="font-size:0.76rem;">JPG, PNG, WEBP — 4 Mo max par image</span></p>
+          </div>
+          <input id="images" name="images[]" type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple style="display:none;" onchange="previewImages(this.files)">
+          <!-- Aperçu des images sélectionnées -->
+          <div id="imagePreview" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;"></div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:20px;">
+          <input type="checkbox" id="cgu" name="cgu" required style="width:auto; margin-top:3px;">
+          <label for="cgu" style="font-size:0.80rem; color:#666; font-weight:300; cursor:pointer;">J'accepte que mon annonce soit publiée sur bouvreuils.fr et visible par les résidents du quartier. Je confirme être résident(e) du quartier Les Bouvreuils à Mennecy.</label>
+        </div>
+
+        <button type="submit" class="btn-submit" style="width:100%;">Envoyer mon annonce →</button>
+      </form>
+
+      <!-- Message de confirmation (caché par défaut) -->
+      <div id="confirmationMsg" style="display:none; text-align:center; padding:32px 20px;">
+        <div style="font-size:3rem; margin-bottom:16px;">✅</div>
+        <h3 style="font-family:'Playfair Display',serif; color:var(--forest); margin-bottom:10px;">Annonce envoyée !</h3>
+        <p style="font-size:0.88rem; color:#666; font-weight:300; line-height:1.7;">
+          Votre annonce a bien été reçue. Elle sera visible sur la page des annonces après validation par le bureau de l'AFUL (généralement sous 24–48h).
+        </p>
+        <a href="annonces.html" style="display:inline-block; margin-top:20px; background:var(--forest); color:#fff; padding:11px 24px; border-radius:6px; text-decoration:none; font-size:0.84rem; font-weight:500;">Voir les annonces →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>© 2019–2026 Bouvreuils.fr — AFUL Les Bouvreuils, Mennecy (Essonne)</p>
+  <nav class="footer-nav">
+    <a href="#">Contact</a><a href="#">Confidentialité</a><a href="#">CGU</a><a href="historique.html">Historique</a>
+  </nav>
+</footer>
+<a href="#" class="scrolltop" aria-label="Retour en haut">↑</a>
+<script src="../js/main.js"></script>
+<script>
+// ── Aperçu images ──────────────────────────────────────────────
+let selectedFiles = [];
+
+function previewImages(files) {
+  const MAX = 4;
+  // Fusionner avec les fichiers déjà sélectionnés (sans dépasser 4)
+  const newFiles = Array.from(files);
+  selectedFiles = [...selectedFiles, ...newFiles].slice(0, MAX);
+  renderPreview();
+}
+
+function renderPreview() {
+  const preview = document.getElementById('imagePreview');
+  preview.innerHTML = '';
+  selectedFiles.forEach((file, i) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative; width:90px; height:90px; border-radius:8px; overflow:hidden; border:2px solid var(--mist);';
+      wrap.innerHTML = `
+        <img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;">
+        <button type="button" onclick="removeImage(${i})" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,0.6);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">✕</button>
+        <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);color:#fff;font-size:0.6rem;padding:2px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${file.name}</div>`;
+      preview.appendChild(wrap);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Mettre à jour le style du dropzone
+  const dz = document.getElementById('dropzone');
+  if (selectedFiles.length > 0) {
+    dz.style.borderColor = 'var(--sage)';
+    dz.style.background  = 'rgba(143,170,111,0.06)';
+  } else {
+    dz.style.borderColor = 'var(--mist)';
+    dz.style.background  = '';
+  }
+}
+
+function removeImage(index) {
+  selectedFiles.splice(index, 1);
+  renderPreview();
+}
+
+// ── Drag & drop ────────────────────────────────────────────────
+function dzOver(e) {
+  e.preventDefault();
+  document.getElementById('dropzone').style.borderColor = 'var(--sage)';
+  document.getElementById('dropzone').style.background  = 'rgba(143,170,111,0.08)';
+}
+function dzOut(e) {
+  if (document.getElementById('imagePreview').children.length === 0) {
+    document.getElementById('dropzone').style.borderColor = 'var(--mist)';
+    document.getElementById('dropzone').style.background  = '';
+  }
+}
+function dzDrop(e) {
+  e.preventDefault();
+  dzOut(e);
+  if (e.dataTransfer.files.length) previewImages(e.dataTransfer.files);
+}
+
+// ── Soumission du formulaire ────────────────────────────────────
+document.getElementById('annonceForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.btn-submit');
+  btn.textContent = 'Envoi en cours…';
+  btn.disabled = true;
+
+  // FormData obligatoire pour envoyer des fichiers
+  const fd = new FormData();
+  fd.append('titre',       document.getElementById('titre').value.trim());
+  fd.append('description', document.getElementById('description').value.trim());
+  fd.append('categorie',   document.getElementById('categorie').value);
+  fd.append('nom',         document.getElementById('nom').value.trim());
+  fd.append('adresse',     document.getElementById('adresse').value.trim());
+  fd.append('prix',        document.getElementById('prix').value.trim());
+  fd.append('contact',     document.getElementById('contact').value.trim());
+
+  // Ajouter chaque image sélectionnée
+  selectedFiles.forEach(file => fd.append('images[]', file));
+
+  try {
+    // Pas de Content-Type ici — le navigateur le définit automatiquement avec le boundary
+    const res  = await fetch('../api/articles.php?action=submit_annonce', {
+      method: 'POST',
+      body: fd,
+    });
+    const json = await res.json();
+
+    if (json.ok) {
+      document.getElementById('annonceForm').style.display     = 'none';
+      document.getElementById('confirmationMsg').style.display = 'block';
+    } else {
+      btn.textContent = 'Envoyer mon annonce →';
+      btn.disabled = false;
+      alert('Erreur : ' + (json.message || 'Veuillez réessayer.'));
+    }
+  } catch (err) {
+    btn.textContent = 'Envoyer mon annonce →';
+    btn.disabled = false;
+    alert('Impossible de contacter le serveur. Vérifiez votre connexion.');
+  }
+});
+</script>
+</html>

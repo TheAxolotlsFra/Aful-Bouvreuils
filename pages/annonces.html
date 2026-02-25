@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annonces — Bouvreuils.fr</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../index.html" class="logo">
+    <div class="logo-icon"><img src="../images/logo_aful_1.jpg" alt="Logo Bouvreuils"></div>
+    <div class="logo-text">Bouvreuils.fr<span>Association Foncière Urbaine Libre</span></div>
+  </a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="../index.html">Accueil</a>
+    <a href="bureau.html">Bureau</a>
+    <a href="ag.html">A.G.</a>
+    <a href="plans.html">Plans</a>
+    <a href="travaux.html">Travaux</a>
+    <a href="nature.html">Nature</a>
+    <a href="mieux-vivre.html">Mieux vivre</a>
+    <a href="historique.html">Historique</a>
+    <a href="annonces.html" class="active">Annonces</a>
+    <a href="deposer-annonce.html" class="nav-cta">+ Annonce</a>
+  </nav>
+</header>
+
+<section class="page-hero" style="background-image: linear-gradient(160deg, rgba(20,40,20,0.82) 0%, rgba(45,74,45,0.55) 100%), url('../images/espace_vert1.jpeg');">
+  <div class="page-hero-inner">
+    <span class="badge">Entre résidents</span>
+    <h1>Annonces<br>du quartier</h1>
+    <p>Ventes, services, dons et événements entre voisins du quartier Levitt de Mennecy.</p>
+  </div>
+</section>
+
+<div class="container" style="padding-top:48px; padding-bottom:72px;">
+  <div class="breadcrumb"><a href="../index.html">Accueil</a><span>Annonces</span></div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:32px;">
+    <input id="searchInput" type="text" placeholder="🔍  Rechercher une annonce…" style="background:var(--mist); border:1.5px solid transparent; border-radius:8px; padding:11px 16px; font-size:0.88rem; font-family:'DM Sans',sans-serif; outline:none; transition:border-color 0.18s; width:280px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='transparent'">
+    <a href="deposer-annonce.html" style="background:var(--forest); color:#fff; padding:11px 22px; border-radius:6px; text-decoration:none; font-size:0.84rem; font-weight:500; white-space:nowrap;">+ Déposer une annonce</a>
+  </div>
+
+  <!-- Filtres catégorie -->
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px;">
+    <button onclick="filterAnnonces('all',this)" style="background:var(--forest);color:#fff;border:none;border-radius:20px;padding:6px 16px;font-size:0.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;" class="filter-btn">Tout</button>
+    <button onclick="filterAnnonces('vente',this)" style="background:var(--mist);color:var(--ink);border:none;border-radius:20px;padding:6px 16px;font-size:0.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;" class="filter-btn">Vente</button>
+    <button onclick="filterAnnonces('service',this)" style="background:var(--mist);color:var(--ink);border:none;border-radius:20px;padding:6px 16px;font-size:0.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;" class="filter-btn">Services</button>
+    <button onclick="filterAnnonces('don',this)" style="background:var(--mist);color:var(--ink);border:none;border-radius:20px;padding:6px 16px;font-size:0.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;" class="filter-btn">Dons</button>
+    <button onclick="filterAnnonces('evenement',this)" style="background:var(--mist);color:var(--ink);border:none;border-radius:20px;padding:6px 16px;font-size:0.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;" class="filter-btn">Événements</button>
+  </div>
+
+  <div class="annonces-grid" id="annoncesGrid">
+    <!-- Chargement dynamique depuis data/annonces.json -->
+    <div style="grid-column:1/-1; color:#aaa; font-size:.88rem; padding:20px 0;">Chargement…</div>
+  </div>
+
+  <div class="notice info" style="margin-top:36px;">
+    <span>ℹ️</span>
+    <span>Les annonces sont réservées aux résidents du quartier. Pour déposer votre annonce, <a href="deposer-annonce.html" style="color:var(--forest);font-weight:500;">cliquez ici</a>. L'AFUL se réserve le droit de modérer les annonces non conformes.</span>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>© 2019–2026 Bouvreuils.fr — AFUL Les Bouvreuils, Mennecy (Essonne)</p>
+  <nav class="footer-nav">
+    <a href="#">Contact</a><a href="#">Confidentialité</a><a href="#">CGU</a><a href="historique.html">Historique</a>
+  </nav>
+</footer>
+<a href="#" class="scrolltop" aria-label="Retour en haut">↑</a>
+
+<script src="../js/main.js"></script>
+<script>
+const COULEURS_CAT = {
+  vente:             'var(--bark)',
+  achat:             '#5a6a8a',
+  service:           'var(--moss)',
+  'service-recherche':'#7a6a4a',
+  don:               '#5a8a5a',
+  evenement:         'var(--forest)',
+  autre:             '#888',
+};
+const LABELS_CAT = {
+  vente: 'Vente', achat: 'Achat', service: 'Service',
+  'service-recherche': 'Recherche', don: 'Don', evenement: 'Événement', autre: 'Autre',
+};
+const MOIS = ['jan.','fév.','mar.','avr.','mai','juin','juil.','août','sep.','oct.','nov.','déc.'];
+
+let toutesAnnonces = [];
+let filtreCat = 'all';
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function formatDate(d) {
+  if (!d) return '';
+  const [y,m,j] = d.split('-');
+  return `${parseInt(j)} ${MOIS[parseInt(m)-1]} ${y}`;
+}
+
+function renderAnnonces() {
+  const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+  const grid  = document.getElementById('annoncesGrid');
+
+  const visibles = toutesAnnonces.filter(a => {
+    if (filtreCat !== 'all' && a.categorie !== filtreCat) return false;
+    if (query && !(a.titre + a.description + a.categorie).toLowerCase().includes(query)) return false;
+    return true;
+  });
+
+  if (!visibles.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;color:#aaa;font-size:.88rem;padding:20px 0;">Aucune annonce pour le moment.</div>';
+    return;
+  }
+
+  grid.innerHTML = visibles.map(a => {
+    const couleur = COULEURS_CAT[a.categorie] || '#888';
+    const label   = LABELS_CAT[a.categorie]   || a.categorie;
+    const infos   = [a.prix && `💶 ${esc(a.prix)}`, a.adresse && `📍 ${esc(a.adresse)}`, a.contact && `📞 ${esc(a.contact)}`].filter(Boolean).join(' · ');
+
+    // Galerie d'images si présentes
+    const imgs = (a.images || []).filter(Boolean);
+    const galerie = imgs.length ? `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;">
+        ${imgs.map((src, i) => `
+          <img src="${esc(src)}" alt="Photo ${i+1}"
+            onclick="ouvrirLightbox('${esc(src)}')"
+            style="width:80px;height:70px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid var(--mist);transition:transform .15s,border-color .15s;"
+            onmouseover="this.style.transform='scale(1.05)';this.style.borderColor='var(--sage)'"
+            onmouseout="this.style.transform='';this.style.borderColor='var(--mist)'"
+            onerror="this.style.display='none'">`
+        ).join('')}
+      </div>` : '';
+
+    return `
+      <div class="annonce-card" data-cat="${esc(a.categorie)}" data-searchable>
+        <div class="annonce-header">
+          <span class="annonce-type" style="background:${couleur};">${esc(label)}</span>
+          <span class="annonce-date">${formatDate(a.date)}</span>
+        </div>
+        <h3>${esc(a.titre)}</h3>
+        <p>${esc(a.description)}</p>
+        ${galerie}
+        ${infos ? `<p class="annonce-contact">${infos}</p>` : ''}
+      </div>`;
+  }).join('');
+}
+
+async function loadAnnonces() {
+  const grid = document.getElementById('annoncesGrid');
+  try {
+    let annonces = null;
+    // Essaie l'API PHP d'abord
+    try {
+      const res = await fetch('../api/articles.php?action=list_annonces&t=' + Date.now(), {
+        cache: 'no-store', signal: AbortSignal.timeout(3000)
+      });
+      if (res.ok) { const d = await res.json(); if (d.ok) annonces = d.annonces; }
+    } catch {}
+    // Fallback JSON statique
+    if (!annonces) {
+      const res = await fetch('../data/annonces.json?' + Date.now(), { cache: 'no-store' });
+      const raw = await res.json();
+      annonces = raw.filter(a => a.publie !== false);
+    }
+    toutesAnnonces = annonces;
+    renderAnnonces();
+  } catch {
+    grid.innerHTML = '<div style="grid-column:1/-1;color:#aaa;font-size:.88rem;padding:20px 0;">Impossible de charger les annonces.</div>';
+  }
+}
+
+function filterAnnonces(cat, btn) {
+  filtreCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.style.background = 'var(--mist)'; b.style.color = 'var(--ink)';
+  });
+  btn.style.background = 'var(--forest)'; btn.style.color = '#fff';
+  renderAnnonces();
+}
+
+document.getElementById('searchInput')?.addEventListener('input', renderAnnonces);
+
+// ── Lightbox ────────────────────────────────────────────────────
+function ouvrirLightbox(src) {
+  let lb = document.getElementById('lightbox');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'lightbox';
+    lb.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;';
+    lb.innerHTML = '<img id="lbImg" style="max-width:92vw;max-height:92vh;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.6);"><button onclick="event.stopPropagation();fermerLightbox()" style="position:absolute;top:16px;right:20px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer;">✕</button>';
+    lb.onclick = fermerLightbox;
+    document.body.appendChild(lb);
+  }
+  document.getElementById('lbImg').src = src;
+  lb.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function fermerLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (lb) lb.style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerLightbox(); });
+
+loadAnnonces();
+</script>
+</body>
+</html>

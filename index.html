@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'AFUL des Bouvreuils est une association de résidents dans un quartier de Mennecy (Essonne), village américain Levitt construit au début des années 1970.">
+  <title>Accueil — Bouvreuils.fr</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- INDEX VERSION 2 : articles chargés dynamiquement depuis data/articles.json ou api/articles.php -->
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><img src="images/logo_aful_1.jpg" alt="Logo Bouvreuils"></div>
+    <div class="logo-text">Bouvreuils.fr<span>Association Foncière Urbaine Libre</span></div>
+  </a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="index.html" class="active">Accueil</a>
+    <a href="pages/bureau.html">Bureau</a>
+    <a href="pages/ag.html">A.G.</a>
+    <a href="pages/plans.html">Plans</a>
+    <a href="pages/travaux.html">Travaux</a>
+    <a href="pages/nature.html">Nature</a>
+    <a href="pages/mieux-vivre.html">Mieux vivre</a>
+    <a href="pages/historique.html">Historique</a>
+    <a href="pages/annonces.html">Annonces</a>
+    <a href="pages/deposer-annonce.html" class="nav-cta">+ Annonce</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="page-hero" style="background-image: linear-gradient(160deg, rgba(20,40,20,0.75) 0%, rgba(45,74,45,0.50) 100%), url('images/plan_afule.png'); min-height: 500px; display:flex; align-items:flex-end;">
+  <div class="page-hero-inner" style="padding: 0 5vw 60px; max-width:1180px; margin:0 auto; width:100%;">
+    <span class="badge">Mennecy · Essonne · Depuis 1970</span>
+    <h1>Un village vert<br>au cœur de l'Essonne</h1>
+    <p>L'AFUL des Bouvreuils réunit les propriétaires du quartier Levitt de Mennecy — un cadre de vie unique, ouvert sur de grands espaces verts partagés.</p>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="strip-item"><img src="images/route_espace_vert.jpeg" alt="Espace vert du centre commercial"></div>
+  <div class="strip-item"><img src="images/espace_vert1.jpeg" alt="Espace vert 1"></div>
+  <div class="strip-item"><img src="images/espace_vert2.jpeg" alt="Espaces vert 2"></div>
+  <div class="strip-item"><img src="images/parc_villeroy_neige.jpeg" alt="Le parc Villeroy enneigé"></div>
+</div>
+
+<!-- MAIN -->
+<div class="container section-gap">
+  <div class="content-grid">
+    <main>
+      <div class="section-label">Actualités récentes</div>
+
+      <!-- Articles chargés dynamiquement -->
+      <div id="articlesContainer">
+        <div style="margin-bottom:28px;">
+          <div style="height:16px;background:var(--mist);border-radius:4px;width:60%;margin-bottom:10px;animation:pulse 1.4s infinite;"></div>
+          <div style="height:12px;background:var(--mist);border-radius:4px;width:90%;margin-bottom:6px;animation:pulse 1.4s infinite 0.1s;"></div>
+          <div style="height:12px;background:var(--mist);border-radius:4px;width:75%;animation:pulse 1.4s infinite 0.2s;"></div>
+        </div>
+      </div>
+      <style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}</style>
+      <div class="pagination" id="paginationContainer" style="display:none;">
+        <a href="#" id="prevPage">← Précédent</a>
+        <span id="pageIndicator" class="active">1</span>
+        <a href="#" id="nextPage">Suivant →</a>
+      </div>
+      <article class="article-card" style="display:none;">
+        <div class="article-date-col"><div class="article-date-day">23</div><span class="article-date-month">Jan 2026</span></div>
+        <div class="article-body">
+          <h2><a href="pages/article-ag-2026.html">Convocations aux assemblées générales du 12 février 2026</a></h2>
+          <p>L'assemblée générale extraordinaire de l'AFUL « Les Bouvreuils » se tiendra le <strong>jeudi 12 février 2026 à 19h30</strong> dans les salles Jean-Claude Vollant et Gilberte Martin au 14 avenue Darblay à Mennecy. Des postes vont être vacants — faites acte de candidature !</p>
+          <div class="tags"><span class="tag">AG</span><span class="tag">Événement</span></div>
+          <a class="read-more" href="pages/article-ag-2026.html">Voir les convocations</a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-date-col"><div class="article-date-day">08</div><span class="article-date-month">Jan 2026</span></div>
+        <div class="article-body">
+          <h2><a href="pages/nature.html">Espaces verts enneigés avec créations d'enfants… et d'adultes</a></h2>
+          <p>L'année 2026 a fait une entrée remarquée, enveloppée d'un manteau blanc. Une atmosphère joyeuse qui a permis aux petits et grands de nombreuses créations dans nos jardins et espaces verts.</p>
+          <div class="tags"><span class="tag">Nature</span><span class="tag">Photos</span></div>
+          <a class="read-more" href="pages/nature.html">Voir les photos</a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-date-col"><div class="article-date-day">23</div><span class="article-date-month">Déc 2025</span></div>
+        <div class="article-body">
+          <h2><a href="pages/nature.html">Pourquoi laisser le lierre sur les arbres ?</a></h2>
+          <p>Le lierre n'est pas un parasite mais un végétal à part entière. Bon isolant, enrichissant les sols, allié esthétique — il accueille insectes, oiseaux et abeilles. Un écosystème en lui-même.</p>
+          <div class="tags"><span class="tag">Nature</span><span class="tag">Jardin</span></div>
+          <a class="read-more" href="pages/nature.html">Lire l'article</a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-date-col"><div class="article-date-day">21</div><span class="article-date-month">Août 2025</span></div>
+        <div class="article-body">
+          <h2><a href="pages/nature.html">Nid de frelons asiatiques — Place des Loriots</a></h2>
+          <p>Un nid de frelons asiatiques a été détecté sur la place des Loriots. Détruit depuis par une entreprise spécialisée. En cas de détection dans le quartier, contactez immédiatement l'AFUL.</p>
+          <div class="tags"><span class="tag">Alerte</span><span class="tag">Nature</span></div>
+          <a class="read-more" href="pages/nature.html">En savoir plus</a>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <div class="article-date-col"><div class="article-date-day">02</div><span class="article-date-month">Jun 2025</span></div>
+        <div class="article-body">
+          <h2><a href="pages/nature.html">Un peu de botanique : l'Ophrys abeille</a></h2>
+          <p>Jolie découverte sur la pelouse d'une résidente de la rue Mansart : une Ophrys abeille, orchidée sauvage rare. Il y en a certainement d'autres dans vos jardins !</p>
+          <div class="tags"><span class="tag">Nature</span><span class="tag">Botanique</span></div>
+          <a class="read-more" href="pages/nature.html">Découvrir</a>
+        </div>
+      </article>
+
+      <div class="pagination">
+        <span class="active">1</span>
+        <a href="#">2</a>
+        <a href="#">Suivant →</a>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-block">
+        <h4>Derniers articles</h4>
+        <ul id="sidebarRecent">
+          <li><a href="#" style="color:#ccc;">Chargement…</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <h4>Les + consultés</h4>
+        <ul>
+          <li><a href="#">Humeur du moment</a></li>
+          <li><a href="pages/travaux.html">Notice travaux - autorisation</a></li>
+          <li><a href="pages/nature.html">On se connaît ?</a></li>
+          <li><a href="pages/nature.html">Frelons asiatiques</a></li>
+          <li><a href="pages/nature.html">Entretien espaces verts</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <h4>Informations utiles</h4>
+        <ul>
+          <li><a href="#">Numéros et sites utiles</a></li>
+          <li><a href="#">Ramassage déchets</a></li>
+          <li><a href="#">Aquastade</a></li>
+          <li><a href="pages/historique.html">Levitt, les origines</a></li>
+          <li><a href="#">La fibre arrive</a></li>
+        </ul>
+      </div>
+      <div class="nature-promo">
+        <p>🦔 Invitez la faune sauvage dans votre jardin — oiseaux, hérissons, abeilles…</p>
+        <a href="https://www.lefigaro.fr/jardin/2017/10/13/30008-20171013ARTFIG00044-oiseaux-herissons-abeilles-comment-les-inviter-dans-son-jardin.php" target="_blank" rel="noopener">Voir l'article →</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- TRAVAUX BANNER -->
+<div class="container section-gap">
+  <div class="feature-banner">
+    <div class="feat-icon">🏗️</div>
+    <div>
+      <h3>Travaux dans votre propriété ?</h3>
+      <p>Selon l'importance des travaux, vous devez déposer une demande de permis de construire ou une déclaration préalable. Consultez les couleurs autorisées et les démarches à suivre.</p>
+    </div>
+    <a href="pages/travaux.html" class="btn-cta">Consulter la procédure</a>
+  </div>
+</div>
+
+<!-- INFO CARDS -->
+<div class="container section-gap">
+  <div class="section-label">Services & informations</div>
+  <div class="cards-grid">
+    <a class="info-card" href="pages/nature.html">
+      <div class="card-icon">🌿</div>
+      <div><h4>Chenilles processionnaires</h4><p>Identifier, signaler et traiter. Conseils pratiques pour les résidents.</p></div>
+    </a>
+    <a class="info-card" href="pages/nature.html">
+      <div class="card-icon">🐦</div>
+      <div><h4>Nourrir les oiseaux</h4><p>Il faut les nourrir uniquement à la mauvaise saison. Bonnes pratiques.</p></div>
+    </a>
+    <a class="info-card" href="pages/plans.html">
+      <div class="card-icon">🗺️</div>
+      <div><h4>Plans du quartier</h4><p>Plans de masse et détaillés de chaque rue : Amboise, Arcy, Aubin…</p></div>
+    </a>
+    <a class="info-card" href="pages/annonces.html">
+      <div class="card-icon">📣</div>
+      <div><h4>Annonces des résidents</h4><p>Consultez et déposez vos annonces de voisinage.</p></div>
+    </a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>© 2019–2026 Bouvreuils.fr — AFUL Les Bouvreuils, Mennecy (Essonne)</p>
+  <nav class="footer-nav">
+    <a href="#">Contact</a>
+    <a href="#">Confidentialité</a>
+    <a href="#">CGU</a>
+    <a href="pages/historique.html">Historique</a>
+  </nav>
+</footer>
+<a href="#" class="scrolltop" aria-label="Retour en haut">↑</a>
+
+<div id="cookieBanner" style="display:none; position:fixed; bottom:0; left:0; right:0; background:var(--forest); color:rgba(255,255,255,0.85); padding:14px 5vw; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; z-index:1000; border-top:2px solid var(--gold);">
+  <p style="font-size:0.82rem; font-weight:300;">Ce site utilise des cookies pour améliorer votre navigation.</p>
+  <button id="cookieAccept" style="background:var(--gold); color:var(--forest); border:none; border-radius:5px; padding:8px 20px; font-size:0.82rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif;">Accepter</button>
+</div>
+
+<script src="js/main.js"></script>
+
+<script>
+const ARTICLES_PER_PAGE = 5;
+let allArticles = [];
+let currentPage = 1;
+
+async function loadArticles() {
+  try {
+    let articles = null;
+    // timestamp = anti-cache : force le navigateur à toujours relire le fichier
+    const bust = '&t=' + Date.now();
+    try {
+      const res = await fetch('api/articles.php?action=list' + bust, {
+        signal: AbortSignal.timeout(3000),
+        cache: 'no-store'
+      });
+      if (res.ok) { const d = await res.json(); if (d.ok) articles = d.articles; }
+    } catch {}
+    if (!articles) {
+      // Fallback JSON statique — aussi forcé sans cache
+      const res = await fetch('data/articles.json?' + Date.now(), { cache: 'no-store' });
+      const raw = await res.json();
+      articles = raw.filter(a => a.publie !== false);
+    }
+    allArticles = articles.sort((a,b) => b.date.localeCompare(a.date));
+    renderArticles();
+    renderSidebarRecent();
+  } catch {
+    document.getElementById('articlesContainer').innerHTML = '<p style="color:#aaa;font-size:.88rem;padding:20px 0;">Impossible de charger les actualités.</p>';
+  }
+}
+
+function renderArticles() {
+  const container = document.getElementById('articlesContainer');
+  const start = (currentPage-1)*ARTICLES_PER_PAGE;
+  const page  = allArticles.slice(start, start+ARTICLES_PER_PAGE);
+  if (!page.length) { container.innerHTML='<p style="color:#aaa;font-size:.88rem;">Aucun article publié.</p>'; return; }
+  const moisFr = ['jan.','fév.','mar.','avr.','mai','juin','juil.','août','sep.','oct.','nov.','déc.'];
+  container.innerHTML = page.map((a,i) => {
+    const d = new Date(a.date);
+    const tags = (a.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+    const lien = a.lien ? '<a class="read-more" href="'+esc(a.lien)+'">Lire la suite</a>' : '';
+    return '<article class="article-card" style="animation-delay:'+i*.07+'s"><div class="article-date-col"><div class="article-date-day">'+d.getDate()+'</div><span class="article-date-month">'+moisFr[d.getMonth()]+' '+d.getFullYear()+'</span></div><div class="article-body"><h2><a href="'+esc(a.lien||'#')+'">'+esc(a.titre)+'</a></h2><p>'+a.contenu+'</p>'+(tags?'<div class="tags">'+tags+'</div>':'')+lien+'</div></article>';
+  }).join('');
+  const total = Math.ceil(allArticles.length/ARTICLES_PER_PAGE);
+  const pg = document.getElementById('paginationContainer');
+  if(total>1){ pg.style.display='flex'; document.getElementById('pageIndicator').textContent=currentPage+' / '+total; document.getElementById('prevPage').style.opacity=currentPage===1?.3:1; document.getElementById('nextPage').style.opacity=currentPage>=total?.3:1; }
+}
+
+function renderSidebarRecent() {
+  document.getElementById('sidebarRecent').innerHTML = allArticles.slice(0,6).map(a=>'<li><a href="'+esc(a.lien||'#')+'">'+esc(a.titre)+'</a></li>').join('');
+}
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+document.getElementById('prevPage').addEventListener('click',e=>{ e.preventDefault(); if(currentPage>1){currentPage--;renderArticles();window.scrollTo({top:0,behavior:'smooth'});} });
+document.getElementById('nextPage').addEventListener('click',e=>{ e.preventDefault(); const t=Math.ceil(allArticles.length/ARTICLES_PER_PAGE); if(currentPage<t){currentPage++;renderArticles();window.scrollTo({top:0,behavior:'smooth'});} });
+
+loadArticles();
+</script>
+
+</body>
+</html>

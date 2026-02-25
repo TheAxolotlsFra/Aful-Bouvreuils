@@ -1,0 +1,52 @@
+[
+  {
+    "id": "art-001",
+    "titre": "Convocations aux assemblées générales du 12 février 2026",
+    "contenu": "L'assemblée générale extraordinaire de l'AFUL « Les Bouvreuils » se tiendra le <strong>jeudi 12 février 2026 à 19h30</strong> dans les salles Jean-Claude Vollant et Gilberte Martin au 14 avenue Darblay à Mennecy. Elle sera suivie de l'assemblée générale ordinaire qui débutera à partir de 20h30.<br><br>Des postes vont être vacants, aussi nous vous invitons à faire acte de candidature, c'est important, nous comptons sur vous !",
+    "date": "2026-01-23",
+    "categorie": "AG",
+    "tags": ["AG", "Événement"],
+    "lien": "pages/article-ag-2026.html",
+    "publie": true
+  },
+  {
+    "id": "art-002",
+    "titre": "Espaces verts enneigés avec créations d'enfants… et d'adultes",
+    "contenu": "L'année 2026 a fait une entrée remarquée, enveloppée d'un manteau blanc. La neige s'est invitée apportant avec elle une atmosphère douce, lumineuse et presque magique. Une atmosphère joyeuse qui a permis aux petits et grands de nombreuses créations dans nos jardins et espaces verts.",
+    "date": "2026-01-08",
+    "categorie": "Nature",
+    "tags": ["Nature", "Photos"],
+    "lien": "pages/nature.html",
+    "publie": true
+  },
+  {
+    "id": "art-003",
+    "titre": "Pourquoi laisser le lierre sur les arbres ?",
+    "contenu": "Le lierre n'est pas un parasite mais un végétal à part entière. Bon isolant, enrichissant les sols, allié esthétique — il accueille insectes, oiseaux et abeilles. Un écosystème en lui-même.",
+    "date": "2025-12-23",
+    "categorie": "Nature",
+    "tags": ["Nature", "Jardin"],
+    "lien": "pages/nature.html",
+    "publie": true
+  },
+  {
+    "id": "art-004",
+    "titre": "Nid de frelons asiatiques — Place des Loriots",
+    "contenu": "Un nid de frelons asiatiques a été détecté sur la place des Loriots. Détruit depuis par une entreprise spécialisée. En cas de détection dans le quartier, contactez immédiatement l'AFUL.",
+    "date": "2025-08-21",
+    "categorie": "Alerte",
+    "tags": ["Alerte", "Nature"],
+    "lien": "pages/nature.html",
+    "publie": true
+  },
+  {
+    "id": "art-005",
+    "titre": "Un peu de botanique : l'Ophrys abeille",
+    "contenu": "Jolie découverte sur la pelouse d'une résidente de la rue Mansart : une Ophrys abeille, orchidée sauvage rare. Il y en a certainement d'autres dans vos jardins !",
+    "date": "2025-06-02",
+    "categorie": "Botanique",
+    "tags": ["Nature", "Botanique"],
+    "lien": "pages/nature.html",
+    "publie": true
+  }
+]

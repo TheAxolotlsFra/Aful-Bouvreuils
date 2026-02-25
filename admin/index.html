@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — Bouvreuils.fr</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #2d4a2d; --moss: #4a7c4a; --sage: #8faa6f;
+      --gold: #c9a84c;   --mist: #e8ede0;  --ink: #1a1a16;
+      --paper: #faf8f3;  --red: #c0392b;   --shadow: rgba(45,74,45,0.10);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'DM Sans',sans-serif; background:#f0f2f0; color:var(--ink); min-height:100vh; }
+
+    /* ── LOGIN ── */
+    #loginScreen {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, var(--forest) 0%, #1a2e1a 100%);
+    }
+    .login-box {
+      background:#fff; border-radius:14px; padding:44px 40px; width:100%; max-width:380px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    }
+    .login-box .logo { text-align:center; margin-bottom:28px; }
+    .login-box .logo-icon { font-size:2.5rem; display:block; margin-bottom:8px; }
+    .login-box h1 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--forest); text-align:center; margin-bottom:4px; }
+    .login-box p  { font-size:0.80rem; color:#999; text-align:center; margin-bottom:28px; }
+    .login-box label { display:block; font-size:0.78rem; font-weight:500; color:var(--forest); margin-bottom:5px; letter-spacing:0.04em; }
+    .login-box input {
+      width:100%; background:var(--paper); border:1.5px solid var(--mist); border-radius:6px;
+      padding:11px 14px; font-size:0.88rem; font-family:'DM Sans',sans-serif;
+      margin-bottom:14px; outline:none; transition:border-color 0.18s;
+    }
+    .login-box input:focus { border-color:var(--sage); }
+    .login-box button {
+      width:100%; background:var(--forest); color:#fff; border:none; border-radius:6px;
+      padding:12px; font-size:0.88rem; font-family:'DM Sans',sans-serif;
+      font-weight:500; cursor:pointer; transition:background 0.18s; margin-top:4px;
+    }
+    .login-box button:hover { background:var(--moss); }
+    #loginError { color:var(--red); font-size:0.80rem; margin-top:8px; text-align:center; min-height:18px; }
+
+    /* ── APP SHELL ── */
+    #appScreen { display:none; }
+    .topbar {
+      background:var(--forest); height:60px; display:flex; align-items:center;
+      justify-content:space-between; padding:0 28px;
+      border-bottom:2px solid var(--gold); position:sticky; top:0; z-index:100;
+    }
+    .topbar .brand { display:flex; align-items:center; gap:12px; color:#fff; }
+    .topbar .brand-icon { width:34px; height:34px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+    .topbar .brand-name { font-family:'Playfair Display',serif; font-size:1rem; }
+    .topbar .brand-sub  { font-size:0.65rem; color:var(--sage); letter-spacing:0.1em; text-transform:uppercase; }
+    .topbar-right { display:flex; align-items:center; gap:12px; }
+    .topbar-right span { font-size:0.78rem; color:rgba(255,255,255,0.6); }
+    .btn-logout {
+      background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.2);
+      border-radius:5px; padding:6px 14px; font-size:0.78rem; font-family:'DM Sans',sans-serif;
+      cursor:pointer; transition:background 0.18s;
+    }
+    .btn-logout:hover { background:rgba(255,255,255,0.2); }
+
+    .main-layout { display:grid; grid-template-columns:220px 1fr; min-height:calc(100vh - 60px); }
+
+    /* ── SIDEBAR NAV ── */
+    .side-nav { background:#fff; border-right:1px solid #e8ede0; padding:20px 0; }
+    .side-nav-item {
+      display:flex; align-items:center; gap:10px; padding:11px 20px;
+      font-size:0.84rem; cursor:pointer; transition:background 0.15s, color 0.15s;
+      color:#666; border-left:3px solid transparent; user-select:none;
+    }
+    .side-nav-item:hover { background:var(--mist); color:var(--forest); }
+    .side-nav-item.active { background:#f0f4ec; color:var(--forest); border-left-color:var(--sage); font-weight:500; }
+    .side-nav-item .ico { font-size:1.1rem; width:20px; text-align:center; }
+    .side-nav-sep { height:1px; background:var(--mist); margin:10px 16px; }
+    .side-nav-label { font-size:0.62rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:#bbb; padding:8px 20px 4px; }
+
+    /* ── PANELS ── */
+    .panel { padding:32px; display:none; }
+    .panel.active { display:block; }
+    .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:12px; }
+    .panel-title { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--forest); }
+
+    /* ── BUTTONS ── */
+    .btn { border:none; border-radius:6px; padding:10px 20px; font-family:'DM Sans',sans-serif; font-size:0.84rem; font-weight:500; cursor:pointer; transition:background 0.18s, transform 0.15s; display:inline-flex; align-items:center; gap:7px; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:var(--forest); color:#fff; }
+    .btn-primary:hover { background:var(--moss); }
+    .btn-secondary { background:var(--mist); color:var(--forest); }
+    .btn-secondary:hover { background:#d8e4cc; }
+    .btn-danger  { background:#fde8e6; color:var(--red); }
+    .btn-danger:hover  { background:#f9cdca; }
+    .btn-sm { padding:6px 12px; font-size:0.76rem; }
+    .btn-gold { background:var(--gold); color:var(--forest); }
+    .btn-gold:hover { background:#dfc06a; }
+
+    /* ── ARTICLES TABLE ── */
+    .articles-table-wrap { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 2px 14px var(--shadow); }
+    table { width:100%; border-collapse:collapse; }
+    th { background:var(--forest); color:#fff; font-weight:500; padding:12px 16px; text-align:left; font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase; }
+    td { padding:13px 16px; border-bottom:1px solid var(--mist); font-size:0.84rem; vertical-align:middle; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:#fafbf8; }
+    .badge { display:inline-block; font-size:0.62rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:3px 8px; border-radius:3px; }
+    .badge-publie    { background:#e8f5e9; color:#2e7d32; }
+    .badge-brouillon { background:#fff8e1; color:#856404; }
+    .td-actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .col-titre { max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500; }
+
+    /* ── ARTICLE FORM ── */
+    .form-grid { display:grid; grid-template-columns:1fr 300px; gap:24px; align-items:start; }
+    .form-card { background:#fff; border-radius:10px; padding:28px; box-shadow:0 2px 14px var(--shadow); }
+    .form-card h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--forest); margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid var(--mist); }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:0.78rem; font-weight:500; color:var(--forest); margin-bottom:5px; letter-spacing:0.04em; }
+    .form-group input, .form-group select, .form-group textarea {
+      width:100%; background:var(--paper); border:1.5px solid var(--mist); border-radius:6px;
+      padding:10px 13px; font-size:0.86rem; font-family:'DM Sans',sans-serif; color:var(--ink);
+      outline:none; transition:border-color 0.18s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--sage); }
+    .form-group textarea { min-height:200px; resize:vertical; line-height:1.65; }
+    .form-group .hint { font-size:0.72rem; color:#aaa; margin-top:4px; }
+    .form-actions { display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; }
+    .toggle-publie { display:flex; align-items:center; gap:10px; cursor:pointer; }
+    .toggle-track {
+      width:44px; height:24px; background:#ccc; border-radius:12px; position:relative;
+      transition:background 0.2s; flex-shrink:0;
+    }
+    .toggle-track.on { background:var(--sage); }
+    .toggle-track::after {
+      content:''; position:absolute; width:18px; height:18px; background:#fff;
+      border-radius:50%; top:3px; left:3px; transition:left 0.2s;
+      box-shadow:0 1px 4px rgba(0,0,0,0.2);
+    }
+    .toggle-track.on::after { left:23px; }
+    .toggle-label { font-size:0.82rem; color:#555; }
+
+    /* ── STATS ── */
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:16px; margin-bottom:28px; }
+    .stat-card { background:#fff; border-radius:10px; padding:20px 22px; box-shadow:0 2px 14px var(--shadow); border-top:3px solid var(--sage); }
+    .stat-value { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:var(--forest); line-height:1; }
+    .stat-label { font-size:0.76rem; color:#999; margin-top:4px; font-weight:300; }
+
+    /* ── TOAST ── */
+    #toast {
+      position:fixed; bottom:24px; right:24px; background:var(--forest); color:#fff;
+      padding:12px 20px; border-radius:8px; font-size:0.84rem; font-weight:500;
+      box-shadow:0 4px 20px rgba(0,0,0,0.25); transform:translateY(80px); opacity:0;
+      transition:transform 0.3s, opacity 0.3s; z-index:9999; max-width:320px;
+    }
+    #toast.show { transform:translateY(0); opacity:1; }
+    #toast.error { background:var(--red); }
+
+    /* ── CONFIRM DIALOG ── */
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:500; display:none; align-items:center; justify-content:center; }
+    .overlay.show { display:flex; }
+    .dialog { background:#fff; border-radius:12px; padding:32px; max-width:380px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+    .dialog h3 { font-family:'Playfair Display',serif; margin-bottom:10px; color:var(--forest); }
+    .dialog p  { font-size:0.86rem; color:#666; margin-bottom:22px; line-height:1.6; }
+    .dialog-actions { display:flex; gap:10px; justify-content:flex-end; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:720px) {
+      .main-layout { grid-template-columns:1fr; }
+      .side-nav { display:flex; overflow-x:auto; border-right:none; border-bottom:1px solid var(--mist); padding:0; }
+      .side-nav-item { border-left:none; border-bottom:3px solid transparent; white-space:nowrap; padding:12px 14px; }
+      .side-nav-item.active { border-bottom-color:var(--sage); border-left-color:transparent; }
+      .side-nav-sep, .side-nav-label { display:none; }
+      .form-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ LOGIN ═══════════════════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="logo">
+      <span class="logo-icon">🌿</span>
+      <h1>Bouvreuils.fr</h1>
+      <p>Interface d'administration</p>
+    </div>
+    <label for="loginUser">Identifiant</label>
+    <input id="loginUser" type="text" placeholder="admin" autocomplete="username">
+    <label for="loginPass">Mot de passe</label>
+    <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password">
+    <button id="loginBtn">Se connecter</button>
+    <div id="loginError"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ APP ═══════════════════════ -->
+<div id="appScreen">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🌿</div>
+      <div>
+        <div class="brand-name">Bouvreuils.fr</div>
+        <div class="brand-sub">Administration</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="adminName">Connecté en tant qu'admin</span>
+      <button class="btn-logout" id="logoutBtn">Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <!-- Navigation latérale -->
+    <nav class="side-nav">
+      <div class="side-nav-label">Navigation</div>
+      <div class="side-nav-item active" data-panel="dashboard">
+        <span class="ico">📊</span> Tableau de bord
+      </div>
+      <div class="side-nav-item" data-panel="articles">
+        <span class="ico">📝</span> Actualités
+      </div>
+      <div class="side-nav-item" data-panel="annonces">
+        <span class="ico">📣</span> Annonces
+      </div>
+      <div class="side-nav-sep"></div>
+      <div class="side-nav-label">Raccourcis</div>
+      <div class="side-nav-item" data-panel="new-article">
+        <span class="ico">✏️</span> Nouvel article
+      </div>
+      <div class="side-nav-sep"></div>
+      <!-- Visible uniquement pour les super-admins -->
+      <div class="side-nav-item super-admin-only" data-panel="admins" style="display:none;">
+        <span class="ico">👥</span> Comptes admin
+      </div>
+      <div class="side-nav-item super-admin-only" data-panel="mon-compte" style="display:none;">
+        <span class="ico">🔑</span> Mon compte
+      </div>
+      <div class="side-nav-item admin-only" data-panel="mon-compte">
+        <span class="ico">🔑</span> Mon compte
+      </div>
+      <div class="side-nav-sep"></div>
+      <div class="side-nav-item" onclick="window.open('../index.html','_blank')">
+        <span class="ico">🌐</span> Voir le site
+      </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main style="overflow-y:auto; background:#f0f2f0;">
+
+      <!-- TABLEAU DE BORD -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="panel-header">
+          <h2 class="panel-title">Tableau de bord</h2>
+          <button class="btn btn-primary" onclick="showPanel('new-article')">✏️ Nouvel article</button>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card"><div class="stat-value" id="statTotal">–</div><div class="stat-label">Articles au total</div></div>
+          <div class="stat-card"><div class="stat-value" id="statPublie">–</div><div class="stat-label">Publiés</div></div>
+          <div class="stat-card"><div class="stat-value" id="statBrouillon">–</div><div class="stat-label">Brouillons</div></div>
+        </div>
+        <div class="form-card" style="max-width:600px;">
+          <h3>Derniers articles</h3>
+          <div id="dashboardRecent"></div>
+        </div>
+      </div>
+
+      <!-- LISTE ARTICLES -->
+      <div class="panel" id="panel-articles">
+        <div class="panel-header">
+          <h2 class="panel-title">Actualités</h2>
+          <button class="btn btn-primary" onclick="showPanel('new-article')">✏️ Nouvel article</button>
+        </div>
+        <div class="articles-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="articlesTableBody">
+              <tr><td colspan="5" style="text-align:center;color:#aaa;padding:32px;">Chargement…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FORMULAIRE ARTICLE -->
+      <div class="panel" id="panel-new-article">
+        <div class="panel-header">
+          <h2 class="panel-title" id="formPanelTitle">Nouvel article</h2>
+          <button class="btn btn-secondary" onclick="showPanel('articles')">← Retour</button>
+        </div>
+        <div class="form-grid">
+          <!-- Colonne principale -->
+          <div>
+            <div class="form-card" style="margin-bottom:16px;">
+              <h3>Contenu</h3>
+              <input type="hidden" id="editId">
+              <div class="form-group">
+                <label for="editTitre">Titre *</label>
+                <input id="editTitre" type="text" placeholder="Titre de l'actualité">
+              </div>
+              <div class="form-group">
+                <label for="editContenu">Contenu *</label>
+                <textarea id="editContenu" placeholder="Rédigez le contenu de l'article. HTML basique autorisé : &lt;strong&gt;, &lt;em&gt;, &lt;br&gt;, &lt;a href=&quot;&quot;&gt;…"></textarea>
+                <p class="hint">HTML basique autorisé : &lt;strong&gt; &lt;em&gt; &lt;br&gt; &lt;a href=""&gt; &lt;ul&gt;&lt;li&gt;</p>
+              </div>
+            </div>
+          </div>
+          <!-- Colonne options -->
+          <div>
+            <div class="form-card" style="margin-bottom:16px;">
+              <h3>Options</h3>
+              <div class="form-group">
+                <label for="editDate">Date de publication *</label>
+                <input id="editDate" type="date">
+              </div>
+              <div class="form-group">
+                <label for="editCategorie">Catégorie</label>
+                <select id="editCategorie">
+                  <option value="">— Choisir —</option>
+                  <option value="AG">Assemblée Générale</option>
+                  <option value="Nature">Nature</option>
+                  <option value="Alerte">Alerte</option>
+                  <option value="Travaux">Travaux</option>
+                  <option value="Événement">Événement</option>
+                  <option value="Botanique">Botanique</option>
+                  <option value="Information">Information</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="editTags">Tags (séparés par des virgules)</label>
+                <input id="editTags" type="text" placeholder="Nature, Jardin, Photos…">
+              </div>
+              <div class="form-group">
+                <label for="editLien">Lien "Lire la suite" (optionnel)</label>
+                <input id="editLien" type="text" placeholder="pages/article.html">
+                <p class="hint">Chemin relatif depuis la racine du site</p>
+              </div>
+              <div class="form-group">
+                <label>Statut de publication</label>
+                <div class="toggle-publie" onclick="togglePublieSwitch()">
+                  <div class="toggle-track" id="toggleTrack"></div>
+                  <span class="toggle-label" id="toggleLabel">Brouillon</span>
+                </div>
+                <input type="hidden" id="editPublie" value="false">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" onclick="saveArticle()">💾 Sauvegarder</button>
+              <button class="btn btn-secondary" onclick="resetForm()">🔄 Réinitialiser</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GESTION DES ANNONCES -->
+      <div class="panel" id="panel-annonces">
+        <div class="panel-header">
+          <h2 class="panel-title">Annonces des résidents</h2>
+        </div>
+        <div class="notice warn" style="margin-bottom:24px;">
+          <span>⚠️</span>
+          <span>Les annonces déposées par les résidents sont <strong>en attente</strong> par défaut. Publiez-les après vérification, ou supprimez-les si elles sont inappropriées.</span>
+        </div>
+        <div class="articles-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Déposé par</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="annoncesTableBody">
+              <tr><td colspan="6" style="text-align:center;color:#aaa;padding:32px;">Chargement…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GESTION DES COMPTES ADMIN (super-admin uniquement) -->
+      <div class="panel" id="panel-admins">
+        <div class="panel-header">
+          <h2 class="panel-title">Comptes administrateurs</h2>
+        </div>
+
+        <!-- Ajouter un admin -->
+        <div class="form-card" style="max-width:520px; margin-bottom:28px;">
+          <h3>➕ Ajouter un compte</h3>
+          <div class="form-group">
+            <label>Identifiant *</label>
+            <input id="newAdminUser" type="text" placeholder="ex : marie">
+          </div>
+          <div class="form-group">
+            <label>Nom affiché</label>
+            <input id="newAdminNom" type="text" placeholder="ex : Marie Dupont">
+          </div>
+          <div class="form-group">
+            <label>Mot de passe * (8 caractères min.)</label>
+            <input id="newAdminPass" type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>Rôle</label>
+            <select id="newAdminRole">
+              <option value="admin">Admin — peut gérer les articles</option>
+              <option value="super-admin">Super-admin — peut aussi gérer les comptes</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="addAdmin()">Créer le compte</button>
+        </div>
+
+        <!-- Liste des admins -->
+        <div class="form-card" style="max-width:520px;">
+          <h3>👥 Comptes existants</h3>
+          <div id="adminsList" style="margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <!-- MON COMPTE -->
+      <div class="panel" id="panel-mon-compte">
+        <div class="panel-header">
+          <h2 class="panel-title">Mon compte</h2>
+        </div>
+        <div class="form-card" style="max-width:420px;">
+          <h3>🔑 Changer mon mot de passe</h3>
+          <div class="form-group">
+            <label>Mot de passe actuel *</label>
+            <input id="currentPass" type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>Nouveau mot de passe * (8 caractères min.)</label>
+            <input id="newPass" type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>Confirmer le nouveau mot de passe *</label>
+            <input id="confirmPass" type="password" placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary" onclick="changePassword()">Mettre à jour</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<!-- Confirm dialog -->
+<div class="overlay" id="confirmOverlay">
+  <div class="dialog">
+    <h3 id="confirmTitle">Confirmer la suppression</h3>
+    <p id="confirmText">Êtes-vous sûr de vouloir supprimer cet article ? Cette action est irréversible.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" onclick="closeConfirm()">Annuler</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ─────────────────────────────────────────────────────
+const API = '../api/articles.php';
+
+// ─── STATE ──────────────────────────────────────────────────────
+let articles = [];
+let currentRole = 'admin';
+let confirmCallback = null;
+
+// ─── INIT ────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  const auth = await apiGet('check_auth');
+  if (auth.authenticated) showApp(auth);
+
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('logoutBtn').addEventListener('click', doLogout);
+
+  document.querySelectorAll('.side-nav-item[data-panel]').forEach(el => {
+    el.addEventListener('click', () => showPanel(el.dataset.panel));
+  });
+
+  document.getElementById('editDate').value = new Date().toISOString().split('T')[0];
+});
+
+// ─── AUTH ────────────────────────────────────────────────────────
+async function doLogin() {
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginError');
+  btn.textContent = 'Connexion…';
+  btn.disabled = true;
+  err.textContent = '';
+
+  const res = await apiPost('login', {
+    username: document.getElementById('loginUser').value,
+    password: document.getElementById('loginPass').value,
+  });
+
+  if (res.ok) {
+    showApp(res);
+  } else {
+    err.textContent = res.message || 'Identifiants incorrects';
+    btn.textContent = 'Se connecter';
+    btn.disabled = false;
+  }
+}
+
+async function doLogout() {
+  await apiPost('logout', {});
+  document.getElementById('appScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginPass').value = '';
+}
+
+function showApp(auth = {}) {
+  currentRole = auth.role || 'admin';
+  const nom   = auth.nom || auth.user || 'Admin';
+
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display   = 'block';
+  document.getElementById('adminName').textContent = nom + (currentRole === 'super-admin' ? ' ★' : '');
+
+  // Afficher/masquer les éléments réservés au super-admin
+  document.querySelectorAll('.super-admin-only').forEach(el => {
+    el.style.display = currentRole === 'super-admin' ? '' : 'none';
+  });
+  // Masquer le lien "Mon compte" générique si super-admin (il a le sien dans super-admin-only)
+  document.querySelectorAll('.admin-only').forEach(el => {
+    el.style.display = currentRole === 'super-admin' ? 'none' : '';
+  });
+
+  loadArticles();
+}
+
+// ─── PANELS ─────────────────────────────────────────────────────
+function showPanel(name, skipReset = false) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.side-nav-item[data-panel]').forEach(i => i.classList.remove('active'));
+  document.getElementById(`panel-${name}`)?.classList.add('active');
+  document.querySelector(`[data-panel="${name}"]`)?.classList.add('active');
+
+  if (name === 'dashboard')   refreshDashboard();
+  if (name === 'articles')    renderTable();
+  if (name === 'annonces')    loadAnnoncesList();
+  if (name === 'new-article' && !skipReset) {
+    // Réinitialise seulement si on crée un nouvel article (pas si on édite)
+    document.getElementById('formPanelTitle').textContent = 'Nouvel article';
+    resetForm();
+  }
+  if (name === 'admins')     loadAdminsList();
+  if (name === 'mon-compte') {
+    document.getElementById('currentPass').value = '';
+    document.getElementById('newPass').value = '';
+    document.getElementById('confirmPass').value = '';
+  }
+}
+
+// ─── LOAD / RENDER ARTICLES ──────────────────────────────────────
+async function loadArticles() {
+  // Le timestamp en paramètre force le navigateur à ne pas utiliser le cache
+  const bust = '?action=list_all&t=' + Date.now();
+  const res = await apiGet('list_all');
+  if (res.ok) {
+    articles = res.articles;
+    renderTable();
+    refreshDashboard();
+  } else {
+    toast('Impossible de charger les articles', true);
+  }
+}
+
+function renderTable() {
+  const tbody = document.getElementById('articlesTableBody');
+  if (!articles.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#aaa;padding:32px;">Aucun article</td></tr>';
+    return;
+  }
+  tbody.innerHTML = articles.map(a => `
+    <tr>
+      <td class="col-titre" title="${escHtml(a.titre)}">${escHtml(a.titre)}</td>
+      <td><span class="badge" style="background:var(--mist);color:var(--forest);">${escHtml(a.categorie || '–')}</span></td>
+      <td style="color:#888;font-size:0.80rem;">${formatDate(a.date)}</td>
+      <td><span class="badge ${a.publie ? 'badge-publie' : 'badge-brouillon'}">${a.publie ? 'Publié' : 'Brouillon'}</span></td>
+      <td>
+        <div class="td-actions">
+          <button class="btn btn-sm btn-secondary" onclick="editArticle('${a.id}')">✏️ Éditer</button>
+          <button class="btn btn-sm btn-gold"      onclick="togglePublie('${a.id}')">${a.publie ? 'Dépublier' : 'Publier'}</button>
+          <button class="btn btn-sm btn-danger"    onclick="confirmDelete('${a.id}', '${escHtml(a.titre).replace(/'/g,"\\'")}')">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function refreshDashboard() {
+  const total    = articles.length;
+  const publie   = articles.filter(a => a.publie).length;
+  const brouillon = total - publie;
+  document.getElementById('statTotal').textContent    = total;
+  document.getElementById('statPublie').textContent   = publie;
+  document.getElementById('statBrouillon').textContent = brouillon;
+
+  const recent = [...articles].slice(0, 5);
+  document.getElementById('dashboardRecent').innerHTML = recent.map(a => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--mist);gap:10px;">
+      <div style="font-size:0.84rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${escHtml(a.titre)}</div>
+      <span class="badge ${a.publie ? 'badge-publie' : 'badge-brouillon'}" style="flex-shrink:0;">${a.publie ? 'Publié' : 'Brouillon'}</span>
+      <button class="btn btn-sm btn-secondary" onclick="editArticle('${a.id}')" style="flex-shrink:0;">Éditer</button>
+    </div>
+  `).join('') || '<p style="color:#aaa;font-size:0.84rem;padding:16px 0;">Aucun article pour l\'instant.</p>';
+}
+
+// ─── FORM ────────────────────────────────────────────────────────
+function editArticle(id) {
+  const a = articles.find(x => x.id === id);
+  if (!a) return;
+  // Remplir d'abord, puis naviguer sans réinitialiser
+  document.getElementById('editId').value        = a.id;
+  document.getElementById('editTitre').value     = a.titre;
+  document.getElementById('editContenu').value   = a.contenu;
+  document.getElementById('editDate').value      = a.date;
+  document.getElementById('editCategorie').value = a.categorie || '';
+  document.getElementById('editTags').value      = (a.tags || []).join(', ');
+  document.getElementById('editLien').value      = a.lien || '';
+  setPublieSwitch(a.publie);
+  document.getElementById('formPanelTitle').textContent = 'Modifier l\'article';
+  // skipReset = true → le formulaire ne sera PAS vidé
+  showPanel('new-article', true);
+}
+
+function resetForm() {
+  document.getElementById('editId').value = '';
+  document.getElementById('editTitre').value = '';
+  document.getElementById('editContenu').value = '';
+  document.getElementById('editDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('editCategorie').value = '';
+  document.getElementById('editTags').value = '';
+  document.getElementById('editLien').value = '';
+  setPublieSwitch(false);
+}
+
+function setPublieSwitch(val) {
+  document.getElementById('editPublie').value = val ? 'true' : 'false';
+  const track = document.getElementById('toggleTrack');
+  const label = document.getElementById('toggleLabel');
+  track.classList.toggle('on', val);
+  label.textContent = val ? 'Publié' : 'Brouillon';
+}
+
+function togglePublieSwitch() {
+  const current = document.getElementById('editPublie').value === 'true';
+  setPublieSwitch(!current);
+}
+
+async function saveArticle() {
+  const titre   = document.getElementById('editTitre').value.trim();
+  const contenu = document.getElementById('editContenu').value.trim();
+  const date    = document.getElementById('editDate').value;
+
+  if (!titre || !contenu || !date) {
+    toast('Titre, contenu et date sont obligatoires', true);
+    return;
+  }
+
+  const payload = {
+    id:        document.getElementById('editId').value || '',
+    titre, contenu, date,
+    categorie: document.getElementById('editCategorie').value,
+    tags:      document.getElementById('editTags').value,
+    lien:      document.getElementById('editLien').value,
+    publie:    document.getElementById('editPublie').value === 'true',
+  };
+
+  const res = await apiPost('save', payload);
+  if (res.ok) {
+    toast('✅ Article sauvegardé !');
+    await loadArticles();
+    showPanel('articles');
+  } else {
+    toast(res.message || 'Erreur lors de la sauvegarde', true);
+  }
+}
+
+// ─── TOGGLE / DELETE ─────────────────────────────────────────────
+async function togglePublie(id) {
+  const res = await apiPost('toggle', { id });
+  if (res.ok) {
+    toast(res.publie ? '✅ Article publié' : '⏸ Article dépublié');
+    // Recharge depuis le serveur pour être sûr que le JSON est bien à jour
+    await loadArticles();
+  } else {
+    toast(res.message || 'Erreur lors de la mise à jour', true);
+  }
+}
+
+function confirmDelete(id, titre) {
+  document.getElementById('confirmText').textContent = `Supprimer "${titre}" ? Cette action est irréversible.`;
+  confirmCallback = () => deleteArticle(id);
+  document.getElementById('confirmOverlay').classList.add('show');
+  document.getElementById('confirmOkBtn').onclick = () => { closeConfirm(); confirmCallback(); };
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('show');
+}
+
+async function deleteArticle(id) {
+  const res = await apiPost('delete', { id });
+  if (res.ok) {
+    toast('🗑 Article supprimé');
+    // Recharge depuis le serveur pour refléter l'état réel du JSON
+    await loadArticles();
+  } else {
+    toast(res.message || 'Erreur lors de la suppression', true);
+  }
+}
+
+// ─── API HELPERS ─────────────────────────────────────────────────
+async function apiGet(action) {
+  try {
+    // Le timestamp empêche le navigateur de servir une version en cache
+    const url = `${API}?action=${action}&t=${Date.now()}`;
+    const r = await fetch(url, { credentials: 'include', cache: 'no-store' });
+    return await r.json();
+  } catch { return { ok: false, message: 'Erreur réseau' }; }
+}
+
+async function apiPost(action, data) {
+  try {
+    const r = await fetch(`${API}?action=${action}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(data),
+    });
+    return await r.json();
+  } catch { return { ok: false, message: 'Erreur réseau' }; }
+}
+
+// ─── UTILS ───────────────────────────────────────────────────────
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function formatDate(d) {
+  if (!d) return '–';
+  const [y,m,j] = d.split('-');
+  const mois = ['jan.','fév.','mars','avr.','mai','juin','juil.','août','sep.','oct.','nov.','déc.'];
+  return `${parseInt(j)} ${mois[parseInt(m)-1]} ${y}`;
+}
+
+let toastTimer;
+function toast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = '', 3200);
+}
+
+// ─── GESTION DES ANNONCES ────────────────────────────────────────
+const CAT_LABELS = { vente:'Vente', achat:'Achat', service:'Service', 'service-recherche':'Recherche', don:'Don', evenement:'Événement', autre:'Autre' };
+
+async function loadAnnoncesList() {
+  const res = await apiGet('list_annonces_all');
+  if (!res.ok) { toast(res.message || 'Erreur', true); return; }
+
+  const tbody = document.getElementById('annoncesTableBody');
+  if (!res.annonces.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#aaa;padding:32px;">Aucune annonce</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = res.annonces.map(a => {
+    const imgs = (a.images || []).filter(Boolean);
+    const thumbs = imgs.length
+      ? `<div style="display:flex;gap:4px;margin-top:4px;">${imgs.map(src => `<img src="${escHtml(src)}" style="width:36px;height:32px;object-fit:cover;border-radius:4px;border:1px solid var(--mist);" onerror="this.style.display='none'">`).join('')}</div>`
+      : '<span style="font-size:.72rem;color:#ccc;">—</span>';
+    return `
+    <tr>
+      <td style="max-width:200px;">
+        <div style="font-weight:500;font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escHtml(a.titre)}">${escHtml(a.titre)}</div>
+        ${thumbs}
+      </td>
+      <td><span class="badge" style="background:var(--mist);color:var(--forest);">${escHtml(CAT_LABELS[a.categorie] || a.categorie)}</span></td>
+      <td style="font-size:.80rem;color:#666;">${escHtml(a.nom || '–')}</td>
+      <td style="font-size:.80rem;color:#888;">${formatDate(a.date)}</td>
+      <td><span class="badge ${a.publie ? 'badge-publie' : 'badge-brouillon'}">${a.publie ? 'Publiée' : 'En attente'}</span></td>
+      <td>
+        <div class="td-actions">
+          <button class="btn btn-sm btn-gold"   onclick="toggleAnnonce('${a.id}')">${a.publie ? 'Dépublier' : '✅ Publier'}</button>
+          <button class="btn btn-sm btn-danger" onclick="confirmDeleteAnnonce('${a.id}', '${escHtml(a.titre).replace(/'/g,"\\'")}')">🗑</button>
+        </div>
+      </td>
+    </tr>`}).join('');
+}
+
+async function toggleAnnonce(id) {
+  const res = await apiPost('toggle_annonce', { id });
+  if (res.ok) {
+    toast(res.publie ? '✅ Annonce publiée' : '⏸ Annonce dépubliée');
+    loadAnnoncesList();
+  } else toast(res.message || 'Erreur', true);
+}
+
+function confirmDeleteAnnonce(id, titre) {
+  document.getElementById('confirmText').textContent = `Supprimer l'annonce "${titre}" ? Cette action est irréversible.`;
+  document.getElementById('confirmOkBtn').onclick = async () => {
+    closeConfirm();
+    const res = await apiPost('delete_annonce', { id });
+    if (res.ok) { toast('🗑 Annonce supprimée'); loadAnnoncesList(); }
+    else toast(res.message || 'Erreur', true);
+  };
+  document.getElementById('confirmOverlay').classList.add('show');
+}
+
+// ─── GESTION DES ADMINS ──────────────────────────────────────────
+async function loadAdminsList() {
+  const res = await apiGet('list_admins');
+  if (!res.ok) { toast(res.message || 'Erreur', true); return; }
+
+  const el = document.getElementById('adminsList');
+  if (!res.admins.length) {
+    el.innerHTML = '<p style="color:#aaa;font-size:.84rem;">Aucun compte.</p>';
+    return;
+  }
+
+  el.innerHTML = res.admins.map(a => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--mist);gap:10px;flex-wrap:wrap;">
+      <div>
+        <div style="font-weight:500;font-size:.88rem;">${escHtml(a.nom || a.username)}</div>
+        <div style="font-size:.74rem;color:#aaa;">@${escHtml(a.username)} ·
+          <span style="color:${a.role==='super-admin'?'var(--gold)':'var(--moss)'}">
+            ${a.role === 'super-admin' ? '★ super-admin' : 'admin'}
+          </span>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="confirmDeleteAdmin('${escHtml(a.username)}', '${escHtml(a.nom||a.username)}')">
+        🗑 Supprimer
+      </button>
+    </div>`).join('');
+}
+
+async function addAdmin() {
+  const username = document.getElementById('newAdminUser').value.trim();
+  const nom      = document.getElementById('newAdminNom').value.trim();
+  const password = document.getElementById('newAdminPass').value;
+  const role     = document.getElementById('newAdminRole').value;
+
+  if (!username || !password) { toast('Identifiant et mot de passe obligatoires', true); return; }
+
+  const res = await apiPost('add_admin', { username, nom, password, role });
+  if (res.ok) {
+    toast('✅ ' + res.message);
+    document.getElementById('newAdminUser').value = '';
+    document.getElementById('newAdminNom').value  = '';
+    document.getElementById('newAdminPass').value = '';
+    loadAdminsList();
+  } else {
+    toast(res.message || 'Erreur', true);
+  }
+}
+
+function confirmDeleteAdmin(username, nom) {
+  document.getElementById('confirmText').textContent = `Supprimer le compte de « ${nom} » (@${username}) ? Cette action est irréversible.`;
+  document.getElementById('confirmOkBtn').onclick = async () => {
+    closeConfirm();
+    const res = await apiPost('delete_admin', { username });
+    if (res.ok) { toast('🗑 ' + res.message); loadAdminsList(); }
+    else toast(res.message || 'Erreur', true);
+  };
+  document.getElementById('confirmOverlay').classList.add('show');
+}
+
+// ─── MON COMPTE ──────────────────────────────────────────────────
+async function changePassword() {
+  const current = document.getElementById('currentPass').value;
+  const newP    = document.getElementById('newPass').value;
+  const confirm = document.getElementById('confirmPass').value;
+
+  if (!current || !newP) { toast('Remplissez tous les champs', true); return; }
+  if (newP !== confirm)  { toast('Les mots de passe ne correspondent pas', true); return; }
+  if (newP.length < 8)   { toast('Le nouveau mot de passe doit faire au moins 8 caractères', true); return; }
+
+  const res = await apiPost('change_password', { current_password: current, new_password: newP });
+  if (res.ok) {
+    toast('✅ Mot de passe mis à jour');
+    document.getElementById('currentPass').value = '';
+    document.getElementById('newPass').value     = '';
+    document.getElementById('confirmPass').value = '';
+  } else {
+    toast(res.message || 'Erreur', true);
+  }
+}
+</script>
+</body>
+</html>
